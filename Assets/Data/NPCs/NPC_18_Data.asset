@@ -1,0 +1,116 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fcd24c84dce16fa47bfaac938015febb, type: 3}
+  m_Name: NPC_18_Data
+  m_EditorClassIdentifier: 
+  firstName: Mirko
+  lastName: Pastev
+  nationality: Antegria
+  birthDate: 03/02/1982
+  photo: {fileID: 21300000, guid: f8102fbd3443ff149bf4ea5c632cf7e2, type: 3}
+  declaredPurpose: residencia
+  hasPassport: 1
+  passport:
+    idNumber: ANTPS-RVZLM
+    firstName: Mirko
+    lastName: Pastev
+    nationality: Antegria
+    birthDate: 03/02/1982
+    sex: M
+    expiryDate: 17/09/2030
+    issuingCity: St. Marmero
+    photo: {fileID: 21300000, guid: f8102fbd3443ff149bf4ea5c632cf7e2, type: 3}
+  hasIDCard: 0
+  idCard:
+    firstName: 
+    lastName: 
+    birthDate: 
+    height: 
+    weight: 
+    photo: {fileID: 21300000, guid: f8102fbd3443ff149bf4ea5c632cf7e2, type: 3}
+  hasEntryPermit: 1
+  entryPermit:
+    purpose: turismo
+    duration: "2 a\xF1os"
+    issuingAuthority: Ministerio de Fronteras
+    expiryDate: 01/07/2026
+    applicantName: Mirko Pastev
+    passportNumber: ANTPS-RVZLM
+  hasWorkPass: 0
+  workPass:
+    applicantName: 
+    profession: 
+    expiryDate: 
+    issuingAuthority: 
+  hasVaccinationCert: 0
+  vaccinationCert:
+    applicantName: 
+    birthDate: 
+    vaccines: []
+    issueDate: 
+    issuingDoctor: 
+  hasDiplomaticAuth: 0
+  diplomaticAuth:
+    holderName: 
+    country: 
+    authNumber: 
+    issueDate: 
+    expiryDate: 
+    issuingMinistry: 
+  hasTravelPermit: 0
+  travelPermit:
+    applicantName: 
+    originCountry: 
+    destinationCountry: 
+    transitCondition: 
+    issueDate: 
+    expiryDate: 
+  hasBirthCertificate: 0
+  birthCertificate:
+    childName: 
+    birthDate: 
+    birthPlace: 
+    fatherName: 
+    motherName: 
+    issuingAuthority: 
+  hasAsylumGrant: 0
+  asylumGrant:
+    applicantName: 
+    originCountry: 
+    grantNumber: 
+    issueDate: 
+    expiryDate: 
+    issuingAuthority: 
+    requiresInterrogation: 0
+  hasFingerprintID: 0
+  fingerprintID:
+    applicantName: 
+    idNumber: 
+    fingerprintSprite: {fileID: 0}
+  hasDetainmentOrder: 0
+  detainmentOrder:
+    subjectName: 
+    orderNumber: 
+    issueDate: 
+    reason: 
+    issuingMinistry: 
+  hasVisitingCard: 0
+  visitingCard:
+    holderName: 
+    organization: 
+    purpose: 
+    eventDate: 
+  walkClipOverride: {fileID: 0}
+  idleClipOverride: {fileID: 0}
+  checkoutClipOverride: {fileID: 0}
+  isPermitted: 0
+  rejectionReason: "El prop\xF3sito en el permiso de entrada no coincide con el declarado"

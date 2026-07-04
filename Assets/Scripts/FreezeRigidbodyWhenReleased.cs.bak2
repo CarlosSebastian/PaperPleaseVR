@@ -1,0 +1,133 @@
+using UnityEngine;
+using Oculus.Interaction;
+
+public class FreezeRigidbodyWhenReleased : MonoBehaviour
+{
+    [Header("Parenting al contenedor")]
+    [Tooltip("Si al asentarse el objeto esta apoyado dentro de un contenedor (cajon), se hace hijo de el para viajar con el al moverlo/cerrarlo.")]
+    public bool parentToContainerWhenSettled = true;
+
+    [Tooltip("Nombre del objeto contenedor al que emparentarse (la 'Caja' del cajon).")]
+    public string containerName = "Caja";
+
+    private Grabbable grabbable;
+    private Rigidbody rb;
+    private bool wasGrabbed = false;
+    private float releaseTime = 0f;
+    private bool isFreezing = false;
+    private Transform originalParent;
+
+    void Start()
+    {
+        grabbable = GetComponent<Grabbable>();
+        rb = GetComponent<Rigidbody>();
+        originalParent = transform.parent;
+        if (rb != null) rb.isKinematic = true;
+    }
+
+    void Update()
+    {
+        if (grabbable == null || rb == null) return;
+
+        bool isGrabbed = grabbable.SelectingPointsCount > 0;
+
+        if (isGrabbed)
+        {
+            wasGrabbed = true;
+            isFreezing = false;
+            rb.isKinematic = false;
+
+            // Al agarrarlo: si estaba emparentado al contenedor, lo soltamos.
+            if (parentToContainerWhenSettled && transform.parent != originalParent)
+                transform.SetParent(originalParent, true);
+        }
+        else if (wasGrabbed)
+        {
+            wasGrabbed = false;
+            releaseTime = Time.time;
+            isFreezing = true;
+        }
+
+        if (isFreezing)
+        {
+            rb.isKinematic = false;
+            float elapsed = Time.time - releaseTime;
+
+            bool isIntersecting = CheckIntersection();
+            if (!isIntersecting && ((elapsed > 0.5f && rb.velocity.sqrMagnitude < 0.01f) || elapsed > 2.0f))
+            {
+                rb.velocity = Vector3.zero;
+                rb.angularVelocity = Vector3.zero;
+                rb.isKinematic = true;
+                isFreezing = false;
+
+                // Si reposa dentro del contenedor, emparentarse para viajar con el cajon.
+                if (parentToContainerWhenSettled)
+                {
+                    Transform container = ResolveContainer();
+                    if (container != null)
+                        transform.SetParent(container, true);
+                }
+            }
+        }
+    }
+
+    private bool CheckIntersection()
+    {
+        BoxCollider box = GetComponentInChildren<BoxCollider>();
+        if (box == null) return false;
+
+        Vector3 center = box.transform.TransformPoint(box.center);
+        Vector3 halfExtents = Vector3.Scale(box.size, box.transform.lossyScale) * 0.5f;
+        halfExtents.x = Mathf.Max(0.001f, halfExtents.x - 0.002f);
+        halfExtents.y = Mathf.Max(0.001f, halfExtents.y - 0.002f);
+        halfExtents.z = Mathf.Max(0.001f, halfExtents.z - 0.002f);
+
+        Collider[] overlaps = Physics.OverlapBox(center, halfExtents, box.transform.rotation, ~0, QueryTriggerInteraction.Ignore);
+        foreach (var other in overlaps)
+        {
+            if (other.gameObject == gameObject || other.transform.IsChildOf(transform) || other.isTrigger)
+                continue;
+            return true;
+        }
+        return false;
+    }
+
+    // Sonda hacia abajo para detectar el suelo del cajon sobre el que reposa.
+    private Transform ResolveContainer()
+    {
+        BoxCollider box = GetComponentInChildren<BoxCollider>();
+        if (box == null) return null;
+
+        Vector3 center = box.transform.TransformPoint(box.center);
+        Vector3 halfExtents = Vector3.Scale(box.size, box.transform.lossyScale) * 0.5f;
+
+        Vector3 probeCenter = center + Vector3.down * (halfExtents.y + 0.01f);
+        Vector3 probeExtents = new Vector3(
+            Mathf.Max(0.001f, halfExtents.x - 0.002f),
+            0.02f,
+            Mathf.Max(0.001f, halfExtents.z - 0.002f));
+
+        Collider[] below = Physics.OverlapBox(probeCenter, probeExtents, box.transform.rotation, ~0, QueryTriggerInteraction.Ignore);
+        foreach (var other in below)
+        {
+            if (other.gameObject == gameObject || other.transform.IsChildOf(transform) || other.isTrigger)
+                continue;
+            Transform container = FindContainerInParents(other.transform);
+            if (container != null) return container;
+        }
+        return null;
+    }
+
+    private Transform FindContainerInParents(Transform t)
+    {
+        if (string.IsNullOrEmpty(containerName)) return null;
+        Transform cur = t;
+        while (cur != null)
+        {
+            if (cur.name == containerName) return cur;
+            cur = cur.parent;
+        }
+        return null;
+    }
+}

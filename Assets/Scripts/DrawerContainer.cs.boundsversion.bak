@@ -1,0 +1,145 @@
+using UnityEngine;
+using System.Collections.Generic;
+using Oculus.Interaction;
+
+// Va en el CAJON. Cualquier objeto agarrable (Grabbable) que quede dentro del
+// volumen de la 'Caja' viaja con el cajon, sin scripts por objeto. Al agarrar un
+// objeto se suelta del cajon para sacarlo; al soltarlo dentro, se vuelve a pegar.
+// Los agarrables que ya son parte del cajon (los mangos) se ignoran.
+public class DrawerContainer : MonoBehaviour
+{
+    [Header("Volumen contenedor")]
+    [Tooltip("El objeto 'Caja' cuyas paredes definen el interior. Si se deja vacio, se busca un hijo llamado como containerName.")]
+    public Transform container;
+    public string containerName = "Caja";
+
+    [Tooltip("Margen vertical extra (m) por encima de las paredes para seguir contando un objeto como 'dentro'. Subelo si los objetos sobresalen.")]
+    public float verticalMargin = 0.15f;
+
+    [Tooltip("Cada cuantos segundos se re-escanea la escena buscando agarrables. 0 = cada frame.")]
+    public float rescanInterval = 0.5f;
+
+    private Bounds containerLocalBounds;
+    private bool hasBounds = false;
+
+    private Dictionary<Grabbable, Transform> originalParents = new Dictionary<Grabbable, Transform>();
+    private HashSet<Grabbable> ignored = new HashSet<Grabbable>(); // mangos / partes del cajon
+    private List<Grabbable> tracked = new List<Grabbable>();
+    private float lastScan = -999f;
+
+    void Start()
+    {
+        ResolveContainer();
+        ComputeBounds();
+
+        // Ignorar permanentemente los agarrables que ya son parte del cajon (mangos).
+        Grabbable[] mine = GetComponentsInChildren<Grabbable>(true);
+        for (int i = 0; i < mine.Length; i++) ignored.Add(mine[i]);
+
+        ScanGrabbables();
+    }
+
+    void ResolveContainer()
+    {
+        if (container != null) return;
+        if (!string.IsNullOrEmpty(containerName))
+        {
+            Transform[] kids = GetComponentsInChildren<Transform>(true);
+            for (int i = 0; i < kids.Length; i++)
+                if (kids[i].name == containerName) { container = kids[i]; return; }
+        }
+        container = transform;
+    }
+
+    void ComputeBounds()
+    {
+        if (container == null) return;
+        Collider[] walls = container.GetComponentsInChildren<Collider>(true);
+        bool init = false;
+        Bounds b = new Bounds();
+        for (int i = 0; i < walls.Length; i++)
+        {
+            Bounds wb = walls[i].bounds;
+            Vector3 mn = wb.min; Vector3 mx = wb.max;
+            Vector3[] cs = new Vector3[8];
+            cs[0]=new Vector3(mn.x,mn.y,mn.z); cs[1]=new Vector3(mx.x,mn.y,mn.z);
+            cs[2]=new Vector3(mn.x,mx.y,mn.z); cs[3]=new Vector3(mn.x,mn.y,mx.z);
+            cs[4]=new Vector3(mx.x,mx.y,mn.z); cs[5]=new Vector3(mx.x,mn.y,mx.z);
+            cs[6]=new Vector3(mn.x,mx.y,mx.z); cs[7]=new Vector3(mx.x,mx.y,mx.z);
+            for (int c = 0; c < 8; c++)
+            {
+                Vector3 local = container.InverseTransformPoint(cs[c]);
+                if (!init) { b = new Bounds(local, Vector3.zero); init = true; }
+                else b.Encapsulate(local);
+            }
+        }
+        if (init) { containerLocalBounds = b; hasBounds = true; }
+    }
+
+    void ScanGrabbables()
+    {
+        lastScan = Time.time;
+        Grabbable[] found = UnityEngine.Object.FindObjectsOfType<Grabbable>(true);
+        for (int i = 0; i < found.Length; i++)
+        {
+            Grabbable g = found[i];
+            if (g == null || ignored.Contains(g) || tracked.Contains(g)) continue;
+            tracked.Add(g);
+            if (!originalParents.ContainsKey(g))
+                originalParents[g] = g.transform.parent;
+        }
+    }
+
+    bool IsInside(Transform t)
+    {
+        if (!hasBounds) return false;
+        Vector3 local = container.InverseTransformPoint(t.position);
+        Bounds b = containerLocalBounds;
+        if (local.x < b.min.x || local.x > b.max.x) return false;
+        if (local.z < b.min.z || local.z > b.max.z) return false;
+        if (local.y < b.min.y - 0.02f || local.y > b.max.y + verticalMargin) return false;
+        return true;
+    }
+
+    void Detach(Grabbable g)
+    {
+        Transform orig = originalParents.ContainsKey(g) ? originalParents[g] : null;
+        g.transform.SetParent(orig, true);
+    }
+
+    void Update()
+    {
+        if (container == null || !hasBounds) return;
+
+        if (rescanInterval <= 0f || Time.time - lastScan >= rescanInterval)
+            ScanGrabbables();
+
+        for (int i = 0; i < tracked.Count; i++)
+        {
+            Grabbable g = tracked[i];
+            if (g == null) continue;
+
+            bool grabbed = g.SelectingPointsCount > 0;
+            bool parented = (g.transform.parent == container);
+
+            if (grabbed)
+            {
+                if (parented) Detach(g); // soltar para poder sacarlo
+            }
+            else
+            {
+                bool inside = IsInside(g.transform);
+                if (inside && !parented)
+                {
+                    if (!originalParents.ContainsKey(g))
+                        originalParents[g] = g.transform.parent;
+                    g.transform.SetParent(container, true); // pegar al cajon
+                }
+                else if (!inside && parented)
+                {
+                    Detach(g); // salio del cajon
+                }
+            }
+        }
+    }
+}

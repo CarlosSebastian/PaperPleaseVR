@@ -1,0 +1,116 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fcd24c84dce16fa47bfaac938015febb, type: 3}
+  m_Name: NPC_23_Data
+  m_EditorClassIdentifier: 
+  firstName: Stefania
+  lastName: Morvec
+  nationality: Obristan
+  birthDate: 25/08/1989
+  photo: {fileID: 0}
+  declaredPurpose: residencia
+  hasPassport: 1
+  passport:
+    idNumber: OBMV-STZLK
+    firstName: Stefania
+    lastName: Morvec
+    nationality: Obristan
+    birthDate: 25/08/1989
+    sex: F
+    expiryDate: 06/06/2031
+    issuingCity: Mergerous
+    photo: {fileID: 0}
+  hasIDCard: 0
+  idCard:
+    firstName: 
+    lastName: 
+    birthDate: 
+    height: 
+    weight: 
+    photo: {fileID: 0}
+  hasEntryPermit: 1
+  entryPermit:
+    purpose: residencia
+    duration: indefinido
+    issuingAuthority: Ministerio de Fronteras
+    expiryDate: 01/01/2025
+    applicantName: Stefania Morvec
+    passportNumber: OBMV-STZLK
+  hasWorkPass: 0
+  workPass:
+    applicantName: 
+    profession: 
+    expiryDate: 
+    issuingAuthority: 
+  hasVaccinationCert: 0
+  vaccinationCert:
+    applicantName: 
+    birthDate: 
+    vaccines: []
+    issueDate: 
+    issuingDoctor: 
+  hasDiplomaticAuth: 0
+  diplomaticAuth:
+    holderName: 
+    country: 
+    authNumber: 
+    issueDate: 
+    expiryDate: 
+    issuingMinistry: 
+  hasTravelPermit: 0
+  travelPermit:
+    applicantName: 
+    originCountry: 
+    destinationCountry: 
+    transitCondition: 
+    issueDate: 
+    expiryDate: 
+  hasBirthCertificate: 0
+  birthCertificate:
+    childName: 
+    birthDate: 
+    birthPlace: 
+    fatherName: 
+    motherName: 
+    issuingAuthority: 
+  hasAsylumGrant: 0
+  asylumGrant:
+    applicantName: 
+    originCountry: 
+    grantNumber: 
+    issueDate: 
+    expiryDate: 
+    issuingAuthority: 
+    requiresInterrogation: 0
+  hasFingerprintID: 0
+  fingerprintID:
+    applicantName: 
+    idNumber: 
+    fingerprintSprite: {fileID: 0}
+  hasDetainmentOrder: 0
+  detainmentOrder:
+    subjectName: 
+    orderNumber: 
+    issueDate: 
+    reason: 
+    issuingMinistry: 
+  hasVisitingCard: 0
+  visitingCard:
+    holderName: 
+    organization: 
+    purpose: 
+    eventDate: 
+  walkClipOverride: {fileID: 0}
+  idleClipOverride: {fileID: 0}
+  checkoutClipOverride: {fileID: 0}
+  isPermitted: 0
+  rejectionReason: "El permiso de entrada est\xE1 vencido"

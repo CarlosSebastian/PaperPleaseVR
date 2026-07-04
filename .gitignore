@@ -1,0 +1,43 @@
+# --- Carpetas que Unity regenera solas (NUNCA van al repo) ---
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Bb]uild/
+/[Bb]uilds/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Mm]emoryCaptures/
+/[Rr]ecordings/
+
+# --- Archivos de IDE / autogenerados ---
+.vs/
+.vscode/
+.idea/
+*.csproj
+*.sln
+*.suo
+*.user
+*.userprefs
+*.unityproj
+*.pidb
+*.booproj
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+
+# --- Builds / paquetes exportados ---
+*.apk
+*.aab
+*.app
+*.unitypackage
+ExportedObj/
+.gradle/
+
+# --- Crash logs ---
+sysinfo.txt
+crashlytics-build.properties
+
+# Asset de PAGO: MegaBook (se importa del Asset Store, NO redistribuir)
+/[Aa]ssets/MegaBook/
+/[Aa]ssets/MegaBook.meta

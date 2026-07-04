@@ -1,0 +1,225 @@
+using UnityEngine;
+using System.Collections.Generic;
+using Oculus.Interaction;
+
+// Va en un TRIGGER hijo del cajon (BoxCollider isTrigger). Cualquier objeto
+// agarrable que entre al trigger viaja con el cajon (su objeto padre de jerarquia
+// de interaccion se hace hijo de attachTo).
+// No desactiva las colisiones fisicas, permitiendo que los objetos caigan
+// y se apoyen en el fondo. Se controla de forma cinemática cuando el cajón se
+// mueve o cuando el objeto se asienta en reposo.
+[RequireComponent(typeof(BoxCollider))]
+public class DrawerContainer : MonoBehaviour
+{
+    [Header("A quien pegar los objetos")]
+    [Tooltip("El transform que se mueve (el Cajon). Vacio = padre de este trigger.")]
+    public Transform attachTo;
+
+    private BoxCollider box;
+    private Dictionary<Grabbable, Transform> originalParents = new Dictionary<Grabbable, Transform>();
+    private Dictionary<Grabbable, bool> originalKinematic = new Dictionary<Grabbable, bool>();
+    private Dictionary<Grabbable, float> attachTimes = new Dictionary<Grabbable, float>();
+    private HashSet<Grabbable> ignored = new HashSet<Grabbable>();
+
+    private Vector3 lastAttachToPos;
+    private Quaternion lastAttachToRot;
+
+    void Start()
+    {
+        if (attachTo == null)
+        {
+            Rigidbody parentRb = GetComponentInParent<Rigidbody>();
+            if (parentRb != null) attachTo = parentRb.transform;
+            else attachTo = transform.parent;
+        }
+        box = GetComponent<BoxCollider>();
+        // NOTA: NO hacemos box.isTrigger = true porque este es el collider fisico del fondo del cajon!
+
+        if (attachTo != null)
+        {
+            // Registrar los objetos agarrables propios del cajon (como los mangos) para ignorarlos
+            Grabbable[] mine = attachTo.GetComponentsInChildren<Grabbable>(true);
+            for (int i = 0; i < mine.Length; i++)
+            {
+                ignored.Add(mine[i]);
+            }
+            lastAttachToPos = attachTo.position;
+            lastAttachToRot = attachTo.rotation;
+        }
+    }
+
+    bool IsDrawerMoving()
+    {
+        if (attachTo == null) return false;
+        Vector3 posDiff = attachTo.position - lastAttachToPos;
+        Quaternion rotDiff = attachTo.rotation * Quaternion.Inverse(lastAttachToRot);
+        bool translating = posDiff.sqrMagnitude > 1e-8f;
+        bool rotating = Quaternion.Angle(Quaternion.identity, rotDiff) > 1e-3f;
+        return translating || rotating;
+    }
+
+    Transform GetTopLevelTarget(Grabbable g)
+    {
+        Transform t = g.transform;
+        // Subimos en la jerarquía hasta encontrar el objeto que sea hijo directo de "Interactables"
+        // o el objeto más alto antes de llegar a la raíz o al cajón.
+        while (t.parent != null)
+        {
+            if (t.parent.name == "Interactables" || t.parent.name == "InteractablesContainer")
+            {
+                break;
+            }
+            if (t.parent == attachTo)
+            {
+                break;
+            }
+            if (t.parent.parent == null)
+            {
+                break;
+            }
+            t = t.parent;
+        }
+        return t;
+    }
+
+    void Attach(Grabbable g)
+    {
+        if (g == null) return;
+        Transform target = GetTopLevelTarget(g);
+        if (!originalParents.ContainsKey(g))
+        {
+            originalParents[g] = target.parent;
+            Rigidbody rb = target.GetComponentInChildren<Rigidbody>();
+            if (rb != null)
+            {
+                originalKinematic[g] = rb.isKinematic;
+            }
+            attachTimes[g] = Time.time;
+        }
+        target.SetParent(attachTo, true);
+    }
+
+    void Detach(Grabbable g)
+    {
+        if (g == null) return;
+        Transform target = GetTopLevelTarget(g);
+        
+        Transform orig = originalParents.ContainsKey(g) ? originalParents[g] : null;
+        target.SetParent(orig, true);
+        originalParents.Remove(g);
+        attachTimes.Remove(g);
+
+        Rigidbody rb = target.GetComponentInChildren<Rigidbody>();
+        if (rb != null && originalKinematic.ContainsKey(g))
+        {
+            rb.isKinematic = originalKinematic[g];
+            originalKinematic.Remove(g);
+        }
+    }
+
+    bool HasSettled(Rigidbody rb)
+    {
+        if (rb == null) return true;
+        if (rb.isKinematic) return true;
+        return rb.velocity.sqrMagnitude < 0.01f && rb.angularVelocity.sqrMagnitude < 0.01f;
+    }
+
+    void Update()
+    {
+        if (attachTo == null || box == null) return;
+
+        bool drawerMoving = IsDrawerMoving();
+
+        // 1. Escanear el volumen justo por encima de la superficie del fondo del cajón
+        Vector3 center = box.transform.TransformPoint(box.center);
+        Vector3 half = Vector3.Scale(box.size, box.transform.lossyScale) * 0.5f;
+
+        // Modificamos el volumen para escanear encima de la placa de colision.
+        // Agregamos un margen inferior (extraDepth) por debajo de la superficie del fondo
+        // para asegurar la deteccion de objetos extremadamente delgados (como el DAI de 5mm)
+        // que puedan penetrar levemente el colisionador fisico por efectos del motor de fisicas.
+        float scanHeight = 0.15f; // 15 cm de altura sobre la superficie
+        float extraDepth = 0.02f; // 2 cm de margen por debajo de la superficie
+        center += box.transform.up * (half.y + (scanHeight - extraDepth) * 0.5f);
+        half.y = (scanHeight + extraDepth) * 0.5f;
+
+        Collider[] hits = Physics.OverlapBox(center, half, box.transform.rotation, ~0, QueryTriggerInteraction.Ignore);
+
+        HashSet<Grabbable> currentInside = new HashSet<Grabbable>();
+        for (int i = 0; i < hits.Length; i++)
+        {
+            if (hits[i].isTrigger) continue;
+            Grabbable g = hits[i].GetComponentInParent<Grabbable>();
+            if (g != null && !ignored.Contains(g))
+            {
+                currentInside.Add(g);
+            }
+        }
+
+        // 2. Procesar objetos actualmente dentro
+        foreach (Grabbable g in currentInside)
+        {
+            bool grabbed = g.SelectingPointsCount > 0;
+            if (grabbed)
+            {
+                if (originalParents.ContainsKey(g))
+                {
+                    Detach(g);
+                }
+            }
+            else
+            {
+                if (!originalParents.ContainsKey(g))
+                {
+                    Attach(g);
+                }
+
+                // Control cinemático dinámico
+                Rigidbody rb = GetTopLevelTarget(g).GetComponentInChildren<Rigidbody>();
+                if (rb != null)
+                {
+                    if (drawerMoving)
+                    {
+                        rb.velocity = Vector3.zero;
+                        rb.angularVelocity = Vector3.zero;
+                        rb.isKinematic = true;
+                    }
+                    else
+                    {
+                        // Cajón quieto: permitimos caída por 0.4s y luego lo congelamos (pegamos al cajón)
+                        float elapsed = Time.time - attachTimes[g];
+                        if (elapsed < 0.4f)
+                        {
+                            rb.isKinematic = false;
+                        }
+                        else
+                        {
+                            rb.velocity = Vector3.zero;
+                            rb.angularVelocity = Vector3.zero;
+                            rb.isKinematic = true;
+                        }
+                    }
+                }
+            }
+        }
+
+        // 3. Procesar objetos que salieron del cajón
+        List<Grabbable> toDetach = new List<Grabbable>();
+        foreach (Grabbable g in originalParents.Keys)
+        {
+            if (!currentInside.Contains(g))
+            {
+                toDetach.Add(g);
+            }
+        }
+
+        foreach (Grabbable g in toDetach)
+        {
+            Detach(g);
+        }
+
+        // Actualizar el estado de posición del cajón
+        lastAttachToPos = attachTo.position;
+        lastAttachToRot = attachTo.rotation;
+    }
+}

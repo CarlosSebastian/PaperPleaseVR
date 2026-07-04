@@ -1,0 +1,552 @@
+[,
+{
+                    "type": "FRAME",
+                    "time": 0.0000,
+                    "drawer_z": 0.4100,
+                    "docs": [
+                        null,
+                        null,
+                        null,
+                        null
+                    ]
+                },
+{
+                    "type": "FRAME",
+                    "time": 34.1800,
+                    "drawer_z": 0.4071,
+                    "docs": [
+                        null,
+                        { "name": "Passport", "z": 1.0160, "y": 0.6465, "vel_z": 0.0000, "sleeping": false },
+                        null,
+                        { "name": "EntryPermit", "z": 1.0360, "y": 0.6465, "vel_z": 0.0000, "sleeping": false }
+                    ]
+                },
+{
+                    "type": "FRAME",
+                    "time": 34.2000,
+                    "drawer_z": 0.4013,
+                    "docs": [
+                        null,
+                        { "name": "Passport", "z": 1.0102, "y": 0.6465, "vel_z": 0.0000, "sleeping": false },
+                        null,
+                        { "name": "EntryPermit", "z": 1.0302, "y": 0.6465, "vel_z": 0.0000, "sleeping": false }
+                    ]
+                },
+{
+                    "type": "FRAME",
+                    "time": 34.2200,
+                    "drawer_z": 0.3956,
+                    "docs": [
+                        null,
+                        { "name": "Passport", "z": 1.0045, "y": 0.6465, "vel_z": 0.0000, "sleeping": false },
+                        null,
+                        { "name": "EntryPermit", "z": 1.0245, "y": 0.6465, "vel_z": 0.0000, "sleeping": false }
+                    ]
+                },
+{
+                    "type": "FRAME",
+                    "time": 34.2400,
+                    "drawer_z": 0.3931,
+                    "docs": [
+                        null,
+                        { "name": "Passport", "z": 1.0020, "y": 0.6465, "vel_z": 0.0000, "sleeping": false },
+                        null,
+                        { "name": "EntryPermit", "z": 1.0220, "y": 0.6465, "vel_z": 0.0000, "sleeping": false }
+                    ]
+                },
+{
+                    "type": "FRAME",
+                    "time": 34.4200,
+                    "drawer_z": 0.3841,
+                    "docs": [
+                        null,
+                        { "name": "Passport", "z": 0.9930, "y": 0.6465, "vel_z": 0.0000, "sleeping": false },
+                        null,
+                        { "name": "EntryPermit", "z": 1.0130, "y": 0.6465, "vel_z": 0.0000, "sleeping": false }
+                    ]
+                },
+{
+                    "type": "FRAME",
+                    "time": 34.4400,
+                    "drawer_z": 0.3277,
+                    "docs": [
+                        null,
+                        { "name": "Passport", "z": 0.9366, "y": 0.6465, "vel_z": 0.0000, "sleeping": false },
+                        null,
+                        { "name": "EntryPermit", "z": 0.9566, "y": 0.6465, "vel_z": 0.0000, "sleeping": false }
+                    ]
+                },
+{
+                    "type": "FRAME",
+                    "time": 34.4600,
+                    "drawer_z": 0.2399,
+                    "docs": [
+                        null,
+                        { "name": "Passport", "z": 0.8488, "y": 0.6465, "vel_z": 0.0000, "sleeping": false },
+                        null,
+                        { "name": "EntryPermit", "z": 0.8688, "y": 0.6465, "vel_z": 0.0000, "sleeping": false }
+                    ]
+                },
+{
+                    "type": "FRAME",
+                    "time": 34.4800,
+                    "drawer_z": 0.0890,
+                    "docs": [
+                        null,
+                        { "name": "Passport", "z": 0.6979, "y": 0.6465, "vel_z": 0.0000, "sleeping": false },
+                        null,
+                        { "name": "EntryPermit", "z": 0.7179, "y": 0.6465, "vel_z": 0.0000, "sleeping": false }
+                    ]
+                },
+{
+                    "type": "FRAME",
+                    "time": 34.5000,
+                    "drawer_z": -0.0090,
+                    "docs": [
+                        null,
+                        { "name": "Passport", "z": 0.5999, "y": 0.6465, "vel_z": 0.0000, "sleeping": false },
+                        null,
+                        { "name": "EntryPermit", "z": 0.6199, "y": 0.6465, "vel_z": 0.0000, "sleeping": false }
+                    ]
+                },
+{
+                    "type": "FRAME",
+                    "time": 34.5200,
+                    "drawer_z": -0.0933,
+                    "docs": [
+                        null,
+                        { "name": "Passport", "z": 0.5156, "y": 0.6465, "vel_z": 0.0000, "sleeping": false },
+                        null,
+                        { "name": "EntryPermit", "z": 0.5356, "y": 0.6465, "vel_z": 0.0000, "sleeping": false }
+                    ]
+                },
+{
+                    "type": "FRAME",
+                    "time": 34.5400,
+                    "drawer_z": -0.1600,
+                    "docs": [
+                        null,
+                        { "name": "Passport", "z": 0.4489, "y": 0.6465, "vel_z": 0.0000, "sleeping": false },
+                        null,
+                        { "name": "EntryPermit", "z": 0.4689, "y": 0.6465, "vel_z": 0.0000, "sleeping": false }
+                    ]
+                },
+{
+                    "type": "FRAME",
+                    "time": 54.7400,
+                    "drawer_z": -0.1438,
+                    "docs": [
+                        null,
+                        { "name": "Passport", "z": 0.4651, "y": 0.6465, "vel_z": 0.0000, "sleeping": false },
+                        null,
+                        { "name": "EntryPermit", "z": 0.4851, "y": 0.6465, "vel_z": 0.0000, "sleeping": false }
+                    ]
+                },
+{
+                    "type": "FRAME",
+                    "time": 54.7600,
+                    "drawer_z": -0.1352,
+                    "docs": [
+                        null,
+                        { "name": "Passport", "z": 0.4737, "y": 0.6465, "vel_z": 0.0000, "sleeping": false },
+                        null,
+                        { "name": "EntryPermit", "z": 0.4937, "y": 0.6465, "vel_z": 0.0000, "sleeping": false }
+                    ]
+                },
+{
+                    "type": "FRAME",
+                    "time": 54.7800,
+                    "drawer_z": -0.1192,
+                    "docs": [
+                        null,
+                        { "name": "Passport", "z": 0.4897, "y": 0.6465, "vel_z": 0.0000, "sleeping": false },
+                        null,
+                        { "name": "EntryPermit", "z": 0.5097, "y": 0.6465, "vel_z": 0.0000, "sleeping": false }
+                    ]
+                },
+{
+                    "type": "FRAME",
+                    "time": 54.8000,
+                    "drawer_z": -0.0996,
+                    "docs": [
+                        null,
+                        { "name": "Passport", "z": 0.5093, "y": 0.6465, "vel_z": 0.0000, "sleeping": false },
+                        null,
+                        { "name": "EntryPermit", "z": 0.5293, "y": 0.6465, "vel_z": 0.0000, "sleeping": false }
+                    ]
+                },
+{
+                    "type": "FRAME",
+                    "time": 54.8200,
+                    "drawer_z": -0.0911,
+                    "docs": [
+                        null,
+                        { "name": "Passport", "z": 0.5178, "y": 0.6465, "vel_z": 0.0000, "sleeping": false },
+                        null,
+                        { "name": "EntryPermit", "z": 0.5378, "y": 0.6465, "vel_z": 0.0000, "sleeping": false }
+                    ]
+                },
+{
+                    "type": "FRAME",
+                    "time": 54.8600,
+                    "drawer_z": -0.1046,
+                    "docs": [
+                        null,
+                        { "name": "Passport", "z": 0.5043, "y": 0.6465, "vel_z": 0.0000, "sleeping": false },
+                        null,
+                        { "name": "EntryPermit", "z": 0.5243, "y": 0.6465, "vel_z": 0.0000, "sleeping": false }
+                    ]
+                },
+{
+                    "type": "FRAME",
+                    "time": 54.8800,
+                    "drawer_z": -0.1116,
+                    "docs": [
+                        null,
+                        { "name": "Passport", "z": 0.4973, "y": 0.6465, "vel_z": 0.0000, "sleeping": false },
+                        null,
+                        { "name": "EntryPermit", "z": 0.5173, "y": 0.6465, "vel_z": 0.0000, "sleeping": false }
+                    ]
+                },
+{
+                    "type": "FRAME",
+                    "time": 54.9000,
+                    "drawer_z": -0.0948,
+                    "docs": [
+                        null,
+                        { "name": "Passport", "z": 0.5141, "y": 0.6465, "vel_z": 0.0000, "sleeping": false },
+                        null,
+                        { "name": "EntryPermit", "z": 0.5341, "y": 0.6465, "vel_z": 0.0000, "sleeping": false }
+                    ]
+                },
+{
+                    "type": "FRAME",
+                    "time": 54.9200,
+                    "drawer_z": -0.0864,
+                    "docs": [
+                        null,
+                        { "name": "Passport", "z": 0.5225, "y": 0.6465, "vel_z": 0.0000, "sleeping": false },
+                        null,
+                        { "name": "EntryPermit", "z": 0.6234, "y": 0.4943, "vel_z": 0.0000, "sleeping": false }
+                    ]
+                },
+{
+                    "type": "FRAME",
+                    "time": 54.9400,
+                    "drawer_z": -0.0781,
+                    "docs": [
+                        null,
+                        { "name": "Passport", "z": 0.5308, "y": 0.6465, "vel_z": 0.0000, "sleeping": false },
+                        null,
+                        { "name": "EntryPermit", "z": 0.6350, "y": 0.4876, "vel_z": 0.0000, "sleeping": false }
+                    ]
+                },
+{
+                    "type": "FRAME",
+                    "time": 54.9600,
+                    "drawer_z": -0.0698,
+                    "docs": [
+                        null,
+                        { "name": "Passport", "z": 0.5392, "y": 0.6465, "vel_z": 0.0000, "sleeping": false },
+                        null,
+                        { "name": "EntryPermit", "z": 0.6465, "y": 0.4808, "vel_z": 0.0000, "sleeping": false }
+                    ]
+                },
+{
+                    "type": "FRAME",
+                    "time": 54.9800,
+                    "drawer_z": -0.0536,
+                    "docs": [
+                        null,
+                        { "name": "Passport", "z": 0.5553, "y": 0.6465, "vel_z": 0.0000, "sleeping": false },
+                        null,
+                        { "name": "EntryPermit", "z": 0.6626, "y": 0.4808, "vel_z": 0.0000, "sleeping": false }
+                    ]
+                },
+{
+                    "type": "FRAME",
+                    "time": 55.0000,
+                    "drawer_z": -0.0214,
+                    "docs": [
+                        null,
+                        { "name": "Passport", "z": 0.5875, "y": 0.6465, "vel_z": 0.0000, "sleeping": false },
+                        null,
+                        { "name": "EntryPermit", "z": 0.6949, "y": 0.4808, "vel_z": 0.0000, "sleeping": false }
+                    ]
+                },
+{
+                    "type": "FRAME",
+                    "time": 55.0200,
+                    "drawer_z": -0.0053,
+                    "docs": [
+                        null,
+                        { "name": "Passport", "z": 0.6036, "y": 0.6465, "vel_z": 0.0000, "sleeping": false },
+                        null,
+                        { "name": "EntryPermit", "z": 0.7110, "y": 0.4808, "vel_z": 0.0000, "sleeping": false }
+                    ]
+                },
+{
+                    "type": "FRAME",
+                    "time": 55.0400,
+                    "drawer_z": 0.0109,
+                    "docs": [
+                        null,
+                        { "name": "Passport", "z": 0.6198, "y": 0.6465, "vel_z": 0.0000, "sleeping": false },
+                        null,
+                        { "name": "EntryPermit", "z": 0.7272, "y": 0.4808, "vel_z": 0.0000, "sleeping": false }
+                    ]
+                },
+{
+                    "type": "FRAME",
+                    "time": 55.0600,
+                    "drawer_z": 0.0192,
+                    "docs": [
+                        null,
+                        { "name": "Passport", "z": 0.6281, "y": 0.6465, "vel_z": 0.0000, "sleeping": false },
+                        null,
+                        { "name": "EntryPermit", "z": 0.7387, "y": 0.4741, "vel_z": 0.0000, "sleeping": false }
+                    ]
+                },
+{
+                    "type": "FRAME",
+                    "time": 55.0800,
+                    "drawer_z": 0.0353,
+                    "docs": [
+                        null,
+                        { "name": "Passport", "z": 0.6442, "y": 0.6465, "vel_z": 0.0000, "sleeping": false },
+                        null,
+                        { "name": "EntryPermit", "z": 0.7547, "y": 0.4741, "vel_z": 0.0000, "sleeping": false }
+                    ]
+                },
+{
+                    "type": "FRAME",
+                    "time": 55.1000,
+                    "drawer_z": 0.0675,
+                    "docs": [
+                        null,
+                        { "name": "Passport", "z": 0.6764, "y": 0.6465, "vel_z": 0.0000, "sleeping": false },
+                        null,
+                        { "name": "EntryPermit", "z": 0.7869, "y": 0.4741, "vel_z": 0.0000, "sleeping": false }
+                    ]
+                },
+{
+                    "type": "FRAME",
+                    "time": 55.1200,
+                    "drawer_z": 0.0836,
+                    "docs": [
+                        null,
+                        { "name": "Passport", "z": 0.6925, "y": 0.6465, "vel_z": 0.0000, "sleeping": false },
+                        null,
+                        { "name": "EntryPermit", "z": 0.8030, "y": 0.4741, "vel_z": 0.0000, "sleeping": false }
+                    ]
+                },
+{
+                    "type": "FRAME",
+                    "time": 55.1400,
+                    "drawer_z": 0.0997,
+                    "docs": [
+                        null,
+                        { "name": "Passport", "z": 0.7086, "y": 0.6465, "vel_z": 0.0000, "sleeping": false },
+                        null,
+                        { "name": "EntryPermit", "z": 0.8192, "y": 0.4741, "vel_z": 0.0000, "sleeping": false }
+                    ]
+                },
+{
+                    "type": "FRAME",
+                    "time": 55.1600,
+                    "drawer_z": 0.1158,
+                    "docs": [
+                        null,
+                        { "name": "Passport", "z": 0.7247, "y": 0.6465, "vel_z": 0.0000, "sleeping": false },
+                        null,
+                        { "name": "EntryPermit", "z": 0.8353, "y": 0.4741, "vel_z": 0.0000, "sleeping": false }
+                    ]
+                },
+{
+                    "type": "FRAME",
+                    "time": 55.1800,
+                    "drawer_z": 0.1319,
+                    "docs": [
+                        null,
+                        { "name": "Passport", "z": 0.7408, "y": 0.6465, "vel_z": 0.0000, "sleeping": false },
+                        null,
+                        { "name": "EntryPermit", "z": 0.8514, "y": 0.4741, "vel_z": 0.0000, "sleeping": false }
+                    ]
+                },
+{
+                    "type": "FRAME",
+                    "time": 55.2000,
+                    "drawer_z": 0.1563,
+                    "docs": [
+                        null,
+                        { "name": "Passport", "z": 0.7652, "y": 0.6465, "vel_z": 0.0000, "sleeping": false },
+                        null,
+                        { "name": "EntryPermit", "z": 0.8758, "y": 0.4741, "vel_z": 0.0000, "sleeping": false }
+                    ]
+                },
+{
+                    "type": "FRAME",
+                    "time": 55.2200,
+                    "drawer_z": 0.1803,
+                    "docs": [
+                        null,
+                        { "name": "Passport", "z": 0.7892, "y": 0.6465, "vel_z": 0.0000, "sleeping": false },
+                        null,
+                        { "name": "EntryPermit", "z": 0.8997, "y": 0.4741, "vel_z": 0.0000, "sleeping": false }
+                    ]
+                },
+{
+                    "type": "FRAME",
+                    "time": 55.2400,
+                    "drawer_z": 0.1964,
+                    "docs": [
+                        null,
+                        { "name": "Passport", "z": 0.8053, "y": 0.6465, "vel_z": 0.0000, "sleeping": false },
+                        null,
+                        { "name": "EntryPermit", "z": 0.9158, "y": 0.4741, "vel_z": 0.0000, "sleeping": false }
+                    ]
+                },
+{
+                    "type": "FRAME",
+                    "time": 55.2600,
+                    "drawer_z": 0.2125,
+                    "docs": [
+                        null,
+                        { "name": "Passport", "z": 0.8214, "y": 0.6465, "vel_z": 0.0000, "sleeping": false },
+                        null,
+                        { "name": "EntryPermit", "z": 0.9320, "y": 0.4741, "vel_z": 0.0000, "sleeping": false }
+                    ]
+                },
+{
+                    "type": "FRAME",
+                    "time": 55.2800,
+                    "drawer_z": 0.2288,
+                    "docs": [
+                        null,
+                        { "name": "Passport", "z": 0.8377, "y": 0.6465, "vel_z": 0.0000, "sleeping": false },
+                        null,
+                        { "name": "EntryPermit", "z": 0.9482, "y": 0.4741, "vel_z": 0.0000, "sleeping": false }
+                    ]
+                },
+{
+                    "type": "FRAME",
+                    "time": 55.3000,
+                    "drawer_z": 0.2608,
+                    "docs": [
+                        null,
+                        { "name": "Passport", "z": 0.8697, "y": 0.6465, "vel_z": 0.0000, "sleeping": false },
+                        null,
+                        { "name": "EntryPermit", "z": 0.9803, "y": 0.4741, "vel_z": 0.0000, "sleeping": false }
+                    ]
+                },
+{
+                    "type": "FRAME",
+                    "time": 55.3200,
+                    "drawer_z": 0.2770,
+                    "docs": [
+                        null,
+                        { "name": "Passport", "z": 0.8859, "y": 0.6465, "vel_z": 0.0000, "sleeping": false },
+                        null,
+                        { "name": "EntryPermit", "z": 0.9964, "y": 0.4741, "vel_z": 0.0000, "sleeping": false }
+                    ]
+                },
+{
+                    "type": "FRAME",
+                    "time": 55.3400,
+                    "drawer_z": 0.2931,
+                    "docs": [
+                        null,
+                        { "name": "Passport", "z": 0.9020, "y": 0.6465, "vel_z": 0.0000, "sleeping": false },
+                        null,
+                        { "name": "EntryPermit", "z": 1.0126, "y": 0.4741, "vel_z": 0.0000, "sleeping": false }
+                    ]
+                },
+{
+                    "type": "FRAME",
+                    "time": 55.3600,
+                    "drawer_z": 0.3092,
+                    "docs": [
+                        null,
+                        { "name": "Passport", "z": 0.9181, "y": 0.6465, "vel_z": 0.0000, "sleeping": false },
+                        null,
+                        { "name": "EntryPermit", "z": 1.0286, "y": 0.4741, "vel_z": 0.0000, "sleeping": false }
+                    ]
+                },
+{
+                    "type": "FRAME",
+                    "time": 55.3800,
+                    "drawer_z": 0.3253,
+                    "docs": [
+                        null,
+                        { "name": "Passport", "z": 0.9342, "y": 0.6465, "vel_z": 0.0000, "sleeping": false },
+                        null,
+                        { "name": "EntryPermit", "z": 1.0447, "y": 0.4741, "vel_z": 0.0000, "sleeping": false }
+                    ]
+                },
+{
+                    "type": "FRAME",
+                    "time": 55.4000,
+                    "drawer_z": 0.3576,
+                    "docs": [
+                        null,
+                        { "name": "Passport", "z": 0.9665, "y": 0.6465, "vel_z": 0.0000, "sleeping": false },
+                        null,
+                        { "name": "EntryPermit", "z": 1.0770, "y": 0.4741, "vel_z": 0.0000, "sleeping": false }
+                    ]
+                },
+{
+                    "type": "FRAME",
+                    "time": 55.4200,
+                    "drawer_z": 0.3697,
+                    "docs": [
+                        null,
+                        { "name": "Passport", "z": 0.9786, "y": 0.6465, "vel_z": 0.0000, "sleeping": false },
+                        null,
+                        { "name": "EntryPermit", "z": 1.0891, "y": 0.4741, "vel_z": 0.0000, "sleeping": false }
+                    ]
+                },
+{
+                    "type": "FRAME",
+                    "time": 55.4400,
+                    "drawer_z": 0.3814,
+                    "docs": [
+                        null,
+                        { "name": "Passport", "z": 0.9903, "y": 0.6465, "vel_z": 0.0000, "sleeping": false },
+                        null,
+                        { "name": "EntryPermit", "z": 1.1008, "y": 0.4741, "vel_z": 0.0000, "sleeping": false }
+                    ]
+                },
+{
+                    "type": "FRAME",
+                    "time": 55.4600,
+                    "drawer_z": 0.3931,
+                    "docs": [
+                        null,
+                        { "name": "Passport", "z": 1.0020, "y": 0.6465, "vel_z": 0.0000, "sleeping": false },
+                        null,
+                        { "name": "EntryPermit", "z": 1.1125, "y": 0.4741, "vel_z": 0.0000, "sleeping": false }
+                    ]
+                },
+{
+                    "type": "FRAME",
+                    "time": 55.4800,
+                    "drawer_z": 0.4050,
+                    "docs": [
+                        null,
+                        { "name": "Passport", "z": 1.0139, "y": 0.6465, "vel_z": 0.0000, "sleeping": false },
+                        null,
+                        { "name": "EntryPermit", "z": 1.1244, "y": 0.4741, "vel_z": 0.0000, "sleeping": false }
+                    ]
+                },
+{
+                    "type": "FRAME",
+                    "time": 55.5000,
+                    "drawer_z": 0.4100,
+                    "docs": [
+                        null,
+                        { "name": "Passport", "z": 1.0189, "y": 0.6465, "vel_z": 0.0000, "sleeping": false },
+                        null,
+                        { "name": "EntryPermit", "z": 1.1481, "y": 0.4741, "vel_z": 0.0000, "sleeping": false }
+                    ]
+                }
+]

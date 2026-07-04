@@ -1,0 +1,92 @@
+using UnityEngine;
+using Oculus.Interaction;
+
+public class FreezeRigidbodyWhenReleased : MonoBehaviour
+{
+    private Grabbable grabbable;
+    private Rigidbody rb;
+    private bool wasGrabbed = false;
+    private float releaseTime = 0f;
+    private bool isFreezing = false;
+
+    void Start()
+    {
+        grabbable = GetComponent<Grabbable>();
+        rb = GetComponent<Rigidbody>();
+        
+        // Start as kinematic so it remains solid at its starting position
+        if (rb != null)
+        {
+            rb.isKinematic = true;
+        }
+    }
+
+    void Update()
+    {
+        if (grabbable == null || rb == null) return;
+
+        // Check if the object is currently grabbed
+        bool isGrabbed = grabbable.SelectingPointsCount > 0;
+
+        if (isGrabbed)
+        {
+            wasGrabbed = true;
+            isFreezing = false;
+            rb.isKinematic = false; // Make dynamic so OVR physics grab works smoothly
+        }
+        else if (wasGrabbed)
+        {
+            // Just released. Mark the release time to allow it to fall and settle.
+            wasGrabbed = false;
+            releaseTime = Time.time;
+            isFreezing = true;
+        }
+
+        // Freeze once it has landed and settled, or after a timeout
+        if (isFreezing)
+        {
+            // PhysicsGrabbable caches the initial state (which was kinematic) and restores it on release.
+            // We must force it back to dynamic so it can fall!
+            rb.isKinematic = false;
+            
+            float elapsed = Time.time - releaseTime;
+            
+            // Check if it has stopped moving, or force freeze after 2 seconds to prevent endless sliding.
+            // Crucial: Only freeze if we are not currently intersecting with any solid colliders.
+            bool isIntersecting = CheckIntersection();
+            if (!isIntersecting && ((elapsed > 0.5f && rb.velocity.sqrMagnitude < 0.01f) || elapsed > 2.0f))
+            {
+                rb.velocity = Vector3.zero;
+                rb.angularVelocity = Vector3.zero;
+                rb.isKinematic = true;
+                isFreezing = false;
+            }
+        }
+    }
+
+    private bool CheckIntersection()
+    {
+        BoxCollider box = GetComponentInChildren<BoxCollider>();
+        if (box == null) return false;
+
+        // Shrink the check size slightly to avoid detecting normal resting contact
+        Vector3 center = box.transform.TransformPoint(box.center);
+        Vector3 halfExtents = Vector3.Scale(box.size, box.transform.lossyScale) * 0.5f;
+        
+        // Shrink by 2mm on each axis, but ensure it doesn't go below zero
+        halfExtents.x = Mathf.Max(0.001f, halfExtents.x - 0.002f);
+        halfExtents.y = Mathf.Max(0.001f, halfExtents.y - 0.002f);
+        halfExtents.z = Mathf.Max(0.001f, halfExtents.z - 0.002f);
+
+        Collider[] overlaps = Physics.OverlapBox(center, halfExtents, box.transform.rotation, ~0, QueryTriggerInteraction.Ignore);
+        foreach (var other in overlaps)
+        {
+            // Ignore our own colliders and triggers
+            if (other.gameObject == gameObject || other.transform.IsChildOf(transform) || other.isTrigger)
+                continue;
+
+            return true; // Found an intersecting solid collider
+        }
+        return false;
+    }
+}
